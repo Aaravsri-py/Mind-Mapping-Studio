@@ -1,0 +1,240 @@
+.canvas-viewport {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+  user-select: none;
+  cursor: grab;
+}
+
+.canvas-viewport.panning {
+  cursor: grabbing;
+}
+
+.canvas-viewport.connect-active {
+  cursor: crosshair;
+}
+
+/* Grid Patterns */
+.canvas-grid {
+  position: absolute;
+  top: -5000px;
+  left: -5000px;
+  width: 10000px;
+  height: 10000px;
+  pointer-events: none;
+}
+
+.grid-dots {
+  background-image: radial-gradient(var(--grid-pattern-color) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.grid-lines {
+  background-image: 
+    linear-gradient(to right, var(--grid-pattern-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-pattern-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* World Container */
+.canvas-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.connections-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10000px;
+  height: 10000px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.connections-svg g {
+  pointer-events: auto;
+}
+
+/* Mind Node Styling */
+.mind-node {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.05s linear;
+  cursor: move;
+}
+
+.mind-node:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.mind-node.selected {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-lg) !important;
+}
+
+.mind-node.connect-source {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3) !important;
+  animation: pulseGlow 1.5s infinite;
+}
+
+.mind-node.connect-target {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3) !important;
+}
+
+.mind-node.root-node {
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Node Shapes */
+.shape-rounded {
+  border-radius: 12px;
+}
+
+.shape-pill {
+  border-radius: 9999px;
+  padding: 12px 24px;
+}
+
+.shape-circle {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+}
+
+.shape-diamond {
+  border-radius: 6px;
+  transform: rotate(45deg);
+}
+
+.shape-diamond .node-inner {
+  transform: rotate(-45deg);
+}
+
+.shape-hexagon {
+  clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);
+  border-radius: 0;
+  padding: 14px 28px;
+}
+
+.node-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.node-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.root-sparkle {
+  color: #f59e0b;
+}
+
+.node-input {
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  width: 100%;
+  text-align: center;
+  color: #0f172a;
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+.node-notes-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  padding: 3px;
+  color: var(--text-secondary);
+}
+
+/* Node Controls Bar on Hover/Selection */
+.node-controls {
+  position: absolute;
+  top: -36px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 3px 6px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+  animation: fadeIn 0.15s ease;
+}
+
+.node-control-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.node-control-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-delete-node:hover {
+  background-color: var(--danger-light);
+  color: var(--danger);
+}
+
+.btn-connect-link:hover {
+  background-color: var(--success-light);
+  color: var(--success);
+}
+
+/* Connection Line Action Button */
+.btn-delete-connection {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--danger);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.btn-delete-connection:hover {
+  transform: scale(1.15);
+}
